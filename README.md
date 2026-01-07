@@ -1,21 +1,17 @@
-# Заняття 1 - Вступ до Node.js
+# Заняття 2 - Middleware у Express
 
-- Що таке Node.js
-- Виконання JS поза браузером
-- Ініціалізація проєкта з `npm init`
-- Вбудовані модулі Node.js
-  - fs
-  - path
-  - os
-  - http
-- Архітектура клієнт-сервер
-- HTTP протокол
-  - Запити та відповіді
-  - Методи HTTP
-  - Статуси відповідей
-- Вступ до REST API
-  - Ресурси
-  - Методи запиту
-  - Шляхи (роути)
-  - Параметри запиту
-  - Postman
+- Що таке middleware та стек middleware
+- Оголошення middlware функції `(req, req, next)`
+- Метод `app.use()`
+- Middleware для неіснуючих маршрутів
+- Middleware обробки помилок з `(err, req, res, next)`
+- Middleware із бібліотек:
+  - Обробка JSON з `express.json()`
+  - [cors](https://www.npmjs.com/package/cors)
+  - [helmet](https://www.npmjs.com/package/helmet)
+- Змінні оточення
+  - [dotenv](https://www.npmjs.com/package/dotenv)
+  - Прод та дев повідомлення в error middleware
+
+<!-- порт не працює така помилка в postman Error:connect ECONNREFUSED 127.0.0.1:3000
+коментую і лишаю просто змінну - працює -->
