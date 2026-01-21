@@ -9,28 +9,29 @@ import {
 import { celebrate } from "celebrate";
 import {
   createStudentSchema,
+  getAllStudentsSchema,
   studentParamIdSchema,
   updateStudentSchema,
 } from "../validations/studentsValidation.js";
 
 const router = Router();
 
-router.get("/students", getAllStudents);
+router.get("/students", celebrate(getAllStudentsSchema), getAllStudents);
 router.get(
   "/students/:studentId",
   celebrate(studentParamIdSchema),
-  getStudentById
+  getStudentById,
 );
 router.post("/students", celebrate(createStudentSchema), createStudent);
 router.delete(
   "/students/:studentId",
   celebrate(studentParamIdSchema),
-  deleteStudent
+  deleteStudent,
 );
 router.patch(
   "/students/:studentId",
   celebrate(updateStudentSchema),
-  updateStudent
+  updateStudent,
 );
 
 export default router;
