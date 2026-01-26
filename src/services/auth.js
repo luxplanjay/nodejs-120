@@ -1,0 +1,44 @@
+import crypto from "crypto";
+import { Session } from "../models/session.js";
+
+export const createSession = async (userId) => {
+  const accessToken = crypto.randomBytes(30).toString("base64");
+  const refreshToken = crypto.randomBytes(30).toString("base64");
+
+  return Session.create({
+    userId,
+    accessToken,
+    refreshToken,
+    accessTokenValidUntil: new Date(Date.now() + 15 * 60 * 1000),
+    refreshTokenValidUntil: new Date(Date.now() + 24 * 60 * 60 * 1000),
+  });
+};
+
+export const setSessionCookies = (res, session) => {
+  res.cookie("accessToken", session.accessToken, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    maxAge: 15 * 60 * 1000,
+  });
+
+  res.cookie("refreshToken", session.refreshToken, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    maxAge: 24 * 60 * 60 * 1000,
+  });
+
+  res.cookie("sessionId", session._id, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    maxAge: 24 * 60 * 60 * 1000,
+  });
+
+  // sameSite: "same"
+  //  my-api.render.com > cookie > my-app.vercel.com > ❌
+
+  // sameSite: "none"
+  //  my-api.render.com > cookie > my-app.vercel.com > ✅
+};
