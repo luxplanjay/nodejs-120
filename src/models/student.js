@@ -23,6 +23,11 @@ const studentSchema = mongoose.Schema(
       enum: ["male", "female", "other"],
       required: true,
     },
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
   },
   {
     timestamps: true,
