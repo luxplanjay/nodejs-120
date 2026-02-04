@@ -108,12 +108,15 @@ export const requestResetEmail = async (req, res) => {
 
   try {
     await sendEmail({
+      // mymail@gmail.com ❌
+      // help@petstore.ua ✅
       from: process.env.SMTP_FROM,
       to: email,
       subject: "Reset password link",
       html: `<p>Click this <a href="${frontendUrl}">link</a> to reset password</p>`,
     });
-  } catch {
+  } catch (error) {
+    console.log(error);
     throw createHttpError(500, "Cant send email plz try later");
   }
 
